@@ -110,7 +110,7 @@ h2{font-size:28px;margin:0 0 6px}.note{font-size:14px;color:#6a5f8f}
 @keyframes pop{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.03)}}
 .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
 .choices button{font-size:22px;padding:14px}
-.choices .ok{background:var(--mint)}.choices .no{background:var(--red);color:#fff}
+.choices button:disabled{opacity:.55}.choices .ok,.choices .no{opacity:1!important}.choices .ok{background:var(--mint)}.choices .no{background:var(--red);color:#fff}
 .big{font-size:22px;padding:12px 26px}.pinkb{background:var(--pink);color:#fff}.skyb{background:var(--sky)}.yb{background:var(--y)}
 .boom{position:fixed;left:50%;top:42%;translate:-50% -50%;font-size:clamp(56px,12vw,120px);pointer-events:none;z-index:9;animation:boom .9s ease-out forwards}
 @keyframes boom{0%{scale:.3;opacity:0}30%{scale:1.15;opacity:1}75%{scale:1;opacity:1}100%{scale:1;opacity:0}}
