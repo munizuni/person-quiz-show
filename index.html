@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인물퀴즈 쇼</title>
+<meta name="claude:search" content="귀여운 PD 캐릭터가 진행하는 예능 스타일 인물퀴즈 게임. 연예인, 만화 캐릭터, 역사 위인을 단서로 맞히는 객관식 퀴즈와, 직접 사진을 올려 모자이크나 확대 효과로 출제하는 워크샵용 인물퀴즈 만들기 모드가 있습니다. 노란 땡땡이 배경에 스티커 같은 카드와 예능 자막 글씨로 꾸며져 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y:#FFE45C;--ink:#2B2350;--pink:#FF5FA2;--sky:#5CC8FF;--mint:#3DDC97;--red:#FF6B6B;--card:#fff;--soft:#FFF6C9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;min-height:100vh;background:var(--y) radial-gradient(circle,#ffd83a 3px,transparent 3.5px) 0 0/28px 28px}
+h1,h2,h3,button,.jua{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400}
+.cap{font-family:Jua,sans-serif;color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;letter-spacing:.5px}
+button{font-size:18px;cursor:pointer;border:4px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);padding:10px 18px;min-height:48px;box-shadow:0 5px 0 var(--ink);transition:transform .08s}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:4px solid var(--pink);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 40px}.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;max-width:1100px;margin:0 auto}
+.logo{font-size:34px;line-height:1.05;margin:0;cursor:pointer}.logo small{display:block;font-size:15px;-webkit-text-stroke:0;color:var(--ink);font-family:"Gowun Dodum"}
+.onair{font-family:Jua;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:4px 14px;display:flex;gap:8px;align-items:center}
+.onair i{width:10px;height:10px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.stage{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:8px 20px;align-items:end;max-width:1100px;margin:0 auto;padding:0 16px}
+.pd{width:100%;max-width:200px;display:block}.bob{animation:bob 2.4s ease-in-out infinite;transform-origin:110px 240px}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+.pd .m-n,.pd .m-h,.pd .m-s{display:none}.pd[data-mood=n] .m-n,.pd[data-mood=h] .m-h,.pd[data-mood=s] .m-s{display:inline}
+.bubble{position:relative;background:#fff;border:4px solid var(--ink);border-radius:26px;padding:16px 22px;font-family:Jua;font-size:clamp(20px,3.2vw,28px);line-height:1.3;margin-bottom:60px;box-shadow:6px 6px 0 var(--ink)}
+.bubble::before{content:"";position:absolute;left:-22px;bottom:22px;border:12px solid transparent;border-right:14px solid var(--ink)}
+.bubble::after{content:"";position:absolute;left:-13px;bottom:25px;border:9px solid transparent;border-right:11px solid #fff}
+.bubble small{display:block;font-family:"Gowun Dodum";font-size:15px;color:#6a5f8f;margin-top:4px}
+.stage.mini{grid-template-columns:minmax(0,110px) minmax(0,1fr)}.stage.mini .bubble{margin-bottom:24px;font-size:clamp(18px,2.6vw,23px)}
+@media(max-width:560px){.stage{grid-template-columns:minmax(0,110px) minmax(0,1fr)}.bubble{margin-bottom:24px}}
+</style>
+<header>
+  <h1 class="logo cap" id="logo">인물퀴즈 쇼!<small>PD가 진행하는 얼굴·단서 맞히기</small></h1>
+  <div class="onair"><i></i>ON AIR</div>
+</header>
+<section class="stage" id="stage">
+  <svg class="pd" id="pd" data-mood="n" viewBox="0 0 220 240" role="img" aria-label="헤드셋을 쓴 PD 캐릭터">
+    <g class="bob" stroke="#2B2350" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M44 240Q46 176 110 170Q174 176 176 240Z" fill="#FF5FA2" stroke-width="5"/>
+      <path d="M96 172L110 200L124 172" fill="none" stroke-width="4"/>
+      <rect x="100" y="200" width="30" height="22" rx="4" fill="#fff" stroke-width="3"/>
+      <text x="115" y="216" font-family="Jua" font-size="13" text-anchor="middle" fill="#2B2350" stroke="none">PD</text>
+      <circle cx="110" cy="106" r="64" fill="#FFE1C4" stroke-width="5"/>
+      <path d="M50 96Q58 62 110 60Q162 62 170 96Q152 84 132 90Q110 78 90 90Q68 84 50 96Z" fill="#5A3A2E" stroke-width="4"/>
+      <path d="M48 82Q50 32 110 30Q170 32 172 82Z" fill="#5CC8FF" stroke-width="5"/>
+      <path d="M150 76Q192 70 204 86Q180 94 152 88Z" fill="#2E9BD6" stroke-width="5"/>
+      <circle cx="110" cy="30" r="6" fill="#FFE45C" stroke-width="4"/>
+      <text x="108" y="70" font-family="Jua" font-size="24" text-anchor="middle" fill="#fff" stroke-width="1.5">PD</text>
+      <path d="M44 112Q40 18 110 18Q180 18 176 112" fill="none" stroke-width="7"/>
+      <rect x="32" y="98" width="22" height="34" rx="10" fill="#2B2350"/>
+      <rect x="166" y="98" width="22" height="34" rx="10" fill="#2B2350"/>
+      <path d="M46 130Q58 160 88 154" fill="none" stroke-width="5"/>
+      <circle cx="90" cy="153" r="7" fill="#2B2350"/>
+      <ellipse cx="76" cy="132" rx="11" ry="7" fill="#FF9EC4" stroke="none" opacity=".85"/>
+      <ellipse cx="146" cy="132" rx="11" ry="7" fill="#FF9EC4" stroke="none" opacity=".85"/>
+      <g class="m-n"><ellipse cx="88" cy="110" rx="7" ry="10" fill="#2B2350"/><ellipse cx="134" cy="110" rx="7" ry="10" fill="#2B2350"/><circle cx="90" cy="106" r="2.5" fill="#fff" stroke="none"/><circle cx="136" cy="106" r="2.5" fill="#fff" stroke="none"/><path d="M102 136Q111 146 120 136" fill="none" stroke-width="4"/></g>
+      <g class="m-h" fill="none" stroke-width="5"><path d="M78 112Q88 98 98 112"/><path d="M124 112Q134 98 144 112"/><path d="M98 132Q111 158 124 132Z" fill="#FF6B6B" stroke-width="4"/></g>
+      <g class="m-s" fill="none" stroke-width="5"><path d="M80 103L96 110L80 117"/><path d="M142 103L126 110L142 117"/><path d="M100 142Q105 136 110 142Q116 148 122 142" stroke-width="4"/></g>
+      <g transform="rotate(12 186 186)"><rect x="160" y="150" width="50" height="64" rx="7" fill="#fff" stroke-width="4"/><text x="185" y="194" font-family="Jua" font-size="32" text-anchor="middle" fill="#FF5FA2" stroke="none">Q</text></g>
+      <circle cx="166" cy="206" r="11" fill="#FFE1C4" stroke-width="4"/>
+    </g>
+  </svg>
+  <div class="bubble" id="bubble" aria-live="polite">어서 오세요~! 오늘의 인물퀴즈, 시작해 볼까요?</div>
+</section>
+
+<style>
+.panel{background:var(--card);border:4px solid var(--ink);border-radius:28px;padding:22px;box-shadow:8px 8px 0 var(--ink)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.mode{text-align:left;padding:22px;border-radius:26px;display:grid;gap:8px;box-shadow:8px 8px 0 var(--ink)}
+.mode:active{transform:translate(4px,4px);box-shadow:4px 4px 0 var(--ink)}
+.mode b{font-size:30px;line-height:1.1}.mode span{font-family:"Gowun Dodum";font-size:16px}
+.mode em{font-style:normal;justify-self:start;background:var(--ink);color:#fff;border-radius:999px;padding:2px 12px;font-size:15px}
+.m1{background:var(--sky)}.m2{background:var(--pink);color:#fff}.m2 em{background:#fff;color:var(--ink)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:14px}
+.cats button{padding:18px;font-size:22px;border-radius:22px;display:grid;gap:4px}.cats button span{font-family:"Gowun Dodum";font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+h2{font-size:28px;margin:0 0 6px}.note{font-size:14px;color:#6a5f8f}
+</style>
+<main class="wrap">
+<section id="v-home" class="view modes" style="margin-top:6px">
+  <button class="mode m1" data-go="cat"><em>혼자서도, 다 같이도</em><b>유명인 인물퀴즈</b><span>연예인·스포츠 스타, 만화 캐릭터, 역사 위인! PD가 단서를 하나씩 공개해요. 적은 단서로 맞힐수록 점수가 높아요.</span></button>
+  <button class="mode m2" data-go="make"><em>워크샵용</em><b>우리끼리 인물퀴즈 만들기</b><span>팀원·친구 사진을 올리고 이름을 적으면 끝! 모자이크나 확대 화면에서 점점 선명해지는 발표용 퀴즈가 돼요.</span></button>
+</section>
+
+<section id="v-cat" class="view panel hide">
+  <h2>어떤 인물을 맞혀 볼까요?</h2>
+  <p class="note">한 판에 10문제 · 단서 1개로 맞히면 4점, 단서를 더 볼수록 점수가 내려가요.</p>
+  <div class="cats" id="cats"></div>
+  <div class="row" style="margin-top:18px"><button data-go="home">← 처음으로</button></div>
+</section>
+
+<style>
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.chip{font-family:Jua;background:var(--soft);border:3px solid var(--ink);border-radius:999px;padding:4px 14px}
+.clues{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.clues li{border:3px solid var(--ink);border-radius:18px;padding:12px 16px;background:var(--soft);font-size:19px;display:flex;gap:12px;align-items:flex-start;animation:pop .35s ease-out}
+.clues li b{font-family:Jua;flex:none;background:var(--pink);color:#fff;border-radius:10px;padding:0 10px}
+.clues li.cho{background:#E3F6FF}.clues li.cho span{font-family:Jua;font-size:28px;letter-spacing:6px}
+.clues li.lock{background:#eee;color:#999;animation:none;border-style:dashed}
+@keyframes pop{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.03)}}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.choices button{font-size:22px;padding:14px}
+.choices .ok{background:var(--mint)}.choices .no{background:var(--red);color:#fff}
+.big{font-size:22px;padding:12px 26px}.pinkb{background:var(--pink);color:#fff}.skyb{background:var(--sky)}.yb{background:var(--y)}
+.boom{position:fixed;left:50%;top:42%;translate:-50% -50%;font-size:clamp(56px,12vw,120px);pointer-events:none;z-index:9;animation:boom .9s ease-out forwards}
+@keyframes boom{0%{scale:.3;opacity:0}30%{scale:1.15;opacity:1}75%{scale:1;opacity:1}100%{scale:1;opacity:0}}
+</style>
+<section id="v-play" class="view panel hide">
+  <div class="qhead"><span class="chip" id="qno">1 / 10</span><span class="chip" id="qcat"></span><span class="chip" id="qscore">0점</span></div>
+  <ul class="clues" id="clues"></ul>
+  <div class="row" style="margin-bottom:16px"><button class="yb" id="more">단서 하나 더! (-1점)</button></div>
+  <div class="choices" id="choices"></div>
+  <div class="row" style="margin-top:18px;justify-content:space-between"><button data-go="home">그만하기</button><button class="big pinkb hide" id="next">다음 문제 →</button></div>
+</section>
+
+<section id="v-result" class="view panel hide" style="text-align:center">
+  <p class="cap" style="font-size:clamp(44px,9vw,80px);margin:6px 0 0;line-height:1.1" id="rscore"></p>
+  <p class="jua" style="font-size:26px;margin:4px 0 14px" id="rrank"></p>
+  <div id="rlist" style="text-align:left;display:grid;gap:6px;max-width:560px;margin:0 auto 18px"></div>
+  <div class="row" style="justify-content:center"><button class="big pinkb" id="again">한 판 더!</button><button class="big skyb" data-go="cat">다른 주제</button><button data-go="home">처음으로</button></div>
+</section>
+
+<style>
+.drop{border:4px dashed var(--ink);border-radius:24px;background:var(--soft);padding:26px;text-align:center;display:grid;gap:8px;justify-items:center;cursor:pointer}
+.drop.on{background:#FFE0EF}.drop b{font-family:Jua;font-size:24px}
+.ins{width:100%;font-size:17px;padding:10px 12px;border:3px solid var(--ink);border-radius:12px;font-family:"Gowun Dodum";background:#fff;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:16px;margin:18px 0}
+.pc{border:3px solid var(--ink);border-radius:20px;background:#fff;padding:10px;display:grid;gap:8px;box-shadow:4px 4px 0 var(--ink);position:relative}
+.pc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:3px solid var(--ink);display:block}
+.pc .n{position:absolute;left:4px;top:4px;font-family:Jua;background:var(--pink);color:#fff;border:3px solid var(--ink);border-radius:999px;min-width:36px;text-align:center}
+.pc .x{position:absolute;right:4px;top:4px;min-height:36px;padding:0 10px;font-size:15px;box-shadow:0 3px 0 var(--ink)}
+.opts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px}
+.seg{display:inline-flex;border:3px solid var(--ink);border-radius:14px;overflow:hidden}
+.seg button{border:0;border-radius:0;box-shadow:none;min-height:44px;font-size:17px}.seg button[aria-pressed=true]{background:var(--sky)}
+.seg button+button{border-left:3px solid var(--ink)}
+label.ck{display:flex;gap:8px;align-items:center;font-family:Jua;font-size:18px}label.ck input{width:22px;height:22px}
+</style>
+<section id="v-make" class="view panel hide">
+  <h2>우리끼리 인물퀴즈 만들기</h2>
+  <p class="note">사진은 서버에 올라가지 않고 이 브라우저 안에만 저장돼요. 다른 컴퓨터에서 쓰려면 그 컴퓨터에서 사진을 다시 올려 주세요.</p>
+  <input class="ins jua" id="qtitle" style="font-size:22px;margin:8px 0 14px" placeholder="퀴즈 제목 (예: 우리 팀 아기 시절 사진 맞히기)" maxlength="40">
+  <label class="drop" id="drop" for="file"><b>📸 여기를 눌러 사진 고르기</b><span>또는 사진 여러 장을 끌어다 놓기 · 얼굴이 잘 보이는 사진이 좋아요</span></label>
+  <input type="file" id="file" accept="image/*" multiple class="hide">
+  <div class="cards" id="pcs"></div>
+  <div class="opts">
+    <span class="jua" style="font-size:18px">공개 효과</span>
+    <div class="seg" id="fx"><button data-fx="mosaic" aria-pressed="true">모자이크</button><button data-fx="zoom" aria-pressed="false">확대 → 축소</button></div>
+    <label class="ck"><input type="checkbox" id="shuf" checked>순서 섞기</label>
+  </div>
+  <div class="row" style="margin-top:18px;justify-content:space-between"><button data-go="home">← 처음으로</button><div class="row"><button id="clear">모두 지우기</button><button class="big pinkb" id="startShow">퀴즈 시작! ▶</button></div></div>
+</section>
+
+<style>
+.showgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,230px);gap:18px}
+@media(max-width:760px){.showgrid{grid-template-columns:minmax(0,1fr)}}
+.screen{position:relative;background:var(--ink);border:4px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:8px 8px 0 rgba(43,35,80,.35)}
+.screen canvas{display:block;width:100%;height:auto}
+.ans{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:clamp(36px,7vw,72px);line-height:1.1;animation:pop .4s ease-out;padding:0 10px}
+.lv{position:absolute;left:12px;top:12px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.teams{display:grid;gap:10px;align-content:start}
+.team{border:3px solid var(--ink);border-radius:18px;background:#fff;padding:10px;display:grid;gap:6px}
+.team input{border:0;font-family:Jua;font-size:19px;background:transparent;color:var(--ink);padding:2px;width:100%}
+.team .s{display:flex;align-items:center;justify-content:space-between;gap:6px}.team .s b{font-family:Jua;font-size:34px}
+.team .s button{min-height:44px;min-width:44px;padding:0;font-size:22px;box-shadow:0 3px 0 var(--ink)}
+.keys{font-size:14px;color:#6a5f8f;margin-top:8px}
+</style>
+<section id="v-show" class="view hide">
+  <div class="showgrid">
+    <div>
+      <div class="screen"><canvas id="cv" width="960" height="640"></canvas><span class="chip lv" id="lv"></span><div class="ans cap hide" id="ans"></div></div>
+      <div class="ctrl">
+        <button class="big skyb" id="clearer">더 선명하게 🔍</button>
+        <button class="big yb" id="hintb">힌트 💬</button>
+        <button class="big pinkb" id="reveal">정답 공개!</button>
+        <button class="big" id="prev">←</button><button class="big" id="nxt">다음 →</button>
+      </div>
+      <p class="keys">키보드: 스페이스 = 더 선명하게 · Enter = 정답 · ←/→ = 이전/다음 · H = 힌트</p>
+    </div>
+    <aside class="teams"><div class="jua" style="font-size:22px">팀 점수판</div><div id="teams" class="teams"></div><button id="addTeam">+ 팀 추가</button><button data-go="make">편집으로 돌아가기</button></aside>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const cho=s=>[...s].map(ch=>{const c=ch.charCodeAt(0)-0xAC00;return c>=0&&c<11172?CHO[Math.floor(c/588)]:ch}).join('');
+
+const CATS={
+ star:{t:'연예인·스포츠 스타',d:'방송인, 가수, 배우, 운동선수',q:[
+  ['유재석',["'국민 MC'라고 불리는 방송인이에요","'무한도전'과 '런닝맨'을 이끌었어요","별명은 메뚜기, 트레이드마크는 안경!"]],
+  ['아이유',["가수 겸 배우로 활동해요","'좋은 날'의 3단 고음으로 크게 유명해졌어요","드라마 '나의 아저씨'에서 이지안 역을 맡았어요"]],
+  ['손흥민',["축구 선수예요","2021-22시즌 아시아 선수 최초로 프리미어리그 득점왕에 올랐어요","토트넘에서 오래 뛰었고 별명은 '쏘니'예요"]],
+  ['김연아',["피겨스케이팅 선수 출신이에요","2010 밴쿠버 올림픽 금메달리스트예요","별명은 '피겨 여왕'!"]],
+  ['봉준호',["영화감독이에요","'괴물', '설국열차'를 만들었어요","'기생충'으로 아카데미 작품상을 받았어요"]],
+  ['페이커',["e스포츠 프로게이머예요","T1 소속으로 '리그 오브 레전드' 월드 챔피언십을 여러 번 우승했어요","본명은 이상혁, 별명은 '불사대마왕'"]],
+  ['마동석',["배우예요","'범죄도시' 시리즈에서 괴력의 형사 마석도를 연기했어요","별명은 '마블리'"]],
+  ['박지성',["축구 선수 출신이에요","맨체스터 유나이티드에서 뛰었어요","지치지 않는 체력 덕에 '두 개의 심장'이라 불렸어요"]],
+  ['강호동',["방송인이에요","씨름 천하장사 출신이에요","'1박 2일', '아는 형님'에서 활약했어요"]],
+  ['김연경',["배구 선수 출신이에요","2020 도쿄 올림픽에서 대표팀 주장으로 4강을 이끌었어요","별명은 '식빵 언니'"]]]},
+ toon:{t:'만화·애니 캐릭터',d:'추억의 만화부터 요즘 애니까지',q:[
+  ['짱구',["5살 유치원생이에요","'떡잎마을 방범대' 대원이에요","액션가면을 좋아하고 엉덩이춤이 특기!"]],
+  ['도라에몽',["22세기에서 온 고양이형 로봇이에요","쥐를 무서워하고 도라야키를 좋아해요","배 주머니에서 '어디로든 문' 같은 도구를 꺼내요"]],
+  ['피카츄',["노란 몸에 빨간 볼을 가졌어요","전기 타입이에요","포켓몬스터의 대표 마스코트예요"]],
+  ['스폰지밥',["바닷속 비키니시티에 살아요","파인애플 집에 살고 집게리아에서 일해요","네모난 노란 해면이에요"]],
+  ['루피',["밀짚모자를 쓰고 다녀요","고무고무 열매를 먹어 몸이 고무처럼 늘어나요","해적왕이 되는 게 꿈이에요"]],
+  ['손오공',["원래 꼬리가 있던 사이어인이에요","근두운을 타고 다녀요","필살기는 '에네르기파'!"]],
+  ['엘사',["아렌델 왕국의 여왕이에요","얼음과 눈을 다루는 마법을 써요","동생 이름은 안나예요"]],
+  ['둘리',["빙하를 타고 온 아기 공룡이에요","쌍문동 고길동 아저씨네 집에 살아요","'호이호이' 주문을 외워요"]],
+  ['코난',["원래는 고등학생 탐정이었어요","수상한 약 때문에 몸이 작아졌어요","본명은 쿠도 신이치, 나비넥타이 변성기를 써요"]],
+  ['뽀로로',["안경을 쓴 꼬마 펭귄이에요","비행 모자를 쓰고 다녀요","아이들 사이에서 '뽀통령'이라 불려요"]]]},
+ hist:{t:'역사·세계 위인',d:'교과서와 지폐 속 그 사람',q:[
+  ['세종대왕',["조선의 네 번째 왕이에요","측우기와 해시계 발명을 지원했어요","훈민정음을 만들었어요 (만 원권 주인공)"]],
+  ['이순신',["조선의 장군이에요","거북선으로 유명해요","명량 해전에서 승리했어요 (백 원 동전 주인공)"]],
+  ['신사임당',["조선의 예술가예요","율곡 이이의 어머니예요","오만 원권 지폐의 주인공이에요"]],
+  ['유관순',["독립운동가예요","이화학당 학생이었어요","3·1 운동 때 아우내 장터 만세 운동을 이끌었어요"]],
+  ['아인슈타인',["독일 출신 물리학자예요","1921년 노벨 물리학상을 받았어요","상대성 이론, E=mc²"]],
+  ['레오나르도 다빈치',["이탈리아 르네상스 시대 사람이에요","화가이자 발명가, 과학자였어요","'모나리자'를 그렸어요"]],
+  ['모차르트',["오스트리아 잘츠부르크에서 태어났어요","어릴 때부터 '음악 신동'으로 유명했어요","오페라 '마술피리'를 작곡했어요"]],
+  ['마리 퀴리',["폴란드 출신 과학자예요","노벨상을 두 번(물리학, 화학) 받았어요","라듐과 폴로늄을 발견했어요"]],
+  ['스티브 잡스',["미국의 기업가예요","애플을 공동 창업했어요","2007년 아이폰을 직접 발표했어요"]],
+  ['에디슨',["미국의 발명가예요","축음기를 발명했어요","백열전구를 실용화했어요"]]]}
+};
+
+const pd=$('#pd'),bub=$('#bubble');
+const say=(t,m='n',sm='')=>{bub.innerHTML=esc(t)+(sm?'<small>'+esc(sm)+'</small>':'');pd.dataset.mood=m};
+let actx;
+const beep=ok=>{try{actx=actx||new AudioContext();const n=actx.currentTime;(ok?[660,880,1320]:[300,200]).forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=f;g.gain.setValueAtTime(.12,n+i*.11);g.gain.exponentialRampToValueAtTime(.001,n+i*.11+.2);o.connect(g).connect(actx.destination);o.start(n+i*.11);o.stop(n+i*.11+.22)})}catch(e){}};
+const boom=(t,c)=>{const d=document.createElement('div');d.className='boom cap';d.style.color=c;d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),950)};
+
+const LINES={home:['어서 오세요~! 오늘의 인물퀴즈, 시작해 볼까요?','n','모드를 골라 주세요'],cat:['주제를 골라 주세요! 제가 단서를 드릴게요~','n'],make:['사진만 올려 주시면 제가 진행할게요!','n','이름은 꼭 적어 주세요. 힌트는 선택이에요']};
+const go=v=>{document.querySelectorAll('.view').forEach(e=>e.classList.toggle('hide',e.id!=='v-'+v));$('#stage').classList.toggle('mini',v==='show'||v==='play');if(LINES[v])say(...LINES[v]);if(v==='make')renderPcs();window.scrollTo({top:0})};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+$('#logo').onclick=()=>go('home');
+
+/* 유명인 퀴즈 */
+$('#cats').innerHTML=Object.entries(CATS).map(([k,c])=>`<button data-cat="${k}">${c.t}<span>${c.d}</span></button>`).join('')+`<button data-cat="all" class="yb">전부 섞어서!<span>세 주제에서 골고루</span></button>`;
+let Q=[],qi=0,score=0,cn=1,done=false,lastCat='all',log=[];
+$('#cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(b)startCeleb(b.dataset.cat)};
+const startCeleb=k=>{lastCat=k;const keys=k==='all'?Object.keys(CATS):[k];
+ const pool=keys.flatMap(c=>CATS[c].q.map(([n,cl])=>({n,cl,c})));
+ Q=shuffle(pool).slice(0,10).map(q=>{const others=shuffle(pool.filter(p=>p.c===q.c&&p.n!==q.n)).slice(0,3).map(p=>p.n);return{...q,ch:shuffle([q.n,...others])}});
+ qi=0;score=0;log=[];go('play');renderQ()};
+const OPEN=['자, 문제 나갑니다~ 이 사람은 누구일까요?','다음 인물! 단서 들어갑니다~','이번 문제는 쉬울걸요~?','과연 이 인물은?! 두구두구'];
+const renderQ=()=>{const q=Q[qi];cn=1;done=false;
+ $('#qno').textContent=`${qi+1} / ${Q.length}`;$('#qcat').textContent=CATS[q.c].t;$('#qscore').textContent=score+'점';
+ $('#next').classList.add('hide');drawClues();
+ $('#choices').innerHTML=q.ch.map(n=>`<button data-n="${esc(n)}">${esc(n)}</button>`).join('');
+ say(OPEN[qi%OPEN.length],'n',`지금 맞히면 ${5-cn}점!`)};
+const drawClues=()=>{const q=Q[qi];const all=[...q.cl.map(t=>['단서',t]),['초성',cho(q.n)]];
+ $('#clues').innerHTML=all.map(([k,t],i)=>i<cn?`<li class="${k==='초성'?'cho':''}"><b>${k==='초성'?'초성':'단서 '+(i+1)}</b><span>${esc(t)}</span></li>`:`<li class="lock"><b style="background:#bbb">?</b><span>아직 비밀이에요</span></li>`).join('');
+ $('#more').disabled=cn>=4||done;$('#more').textContent=cn>=3?'초성 보기! (-1점)':'단서 하나 더! (-1점)'};
+$('#more').onclick=()=>{if(cn<4&&!done){cn++;drawClues();say(cn===4?'마지막 찬스! 초성 공개합니다~':'단서 추가요~ 이제 감이 오시나요?','n',`지금 맞히면 ${5-cn}점`)}};
+$('#choices').onclick=e=>{const b=e.target.closest('[data-n]');if(!b||done)return;done=true;const q=Q[qi],ok=b.dataset.n===q.n;
+ document.querySelectorAll('#choices button').forEach(x=>{x.disabled=true;if(x.dataset.n===q.n)x.classList.add('ok')});
+ if(ok){const p=5-cn;score+=p;beep(1);boom('정답!!','#3DDC97');say(['딩동댕~ 정답입니다!','오~ 대단한데요?','역시! 박수 짝짝짝~'][Math.floor(Math.random()*3)],'h',`+${p}점 획득!`)}
+ else{b.classList.add('no');beep(0);boom('땡!','#FF6B6B');say(`아쉽~ 정답은 '${q.n}'였어요!`,'s','다음 문제에서 만회해 봐요')}
+ log.push({n:q.n,ok,p:ok?5-cn:0});cn=4;drawClues();$('#more').disabled=true;$('#qscore').textContent=score+'점';
+ $('#next').textContent=qi+1<Q.length?'다음 문제 →':'결과 보기 🎉';$('#next').classList.remove('hide');$('#next').focus()};
+$('#next').onclick=()=>{qi++;if(qi<Q.length)renderQ();else showResult()};
+const showResult=()=>{const max=Q.length*4,r=score/max;go('result');
+ $('#rscore').textContent=`${score}점 / ${max}점`;
+ const [rank,line,m]=r>=.8?['🏆 인물퀴즈 달인','이건 거의 방송 출연 각인데요?!','h']:r>=.5?['⭐ 눈썰미 좋은 편','오~ 꽤 하시는데요? 한 판 더?','h']:['🌱 인물퀴즈 새싹','괜찮아요, 다음 판은 잘할 거예요!','s'];
+ $('#rrank').textContent=rank;say(line,m);
+ $('#rlist').innerHTML=log.map((l,i)=>`<div class="chip" style="border-radius:14px;display:flex;justify-content:space-between"><span>${i+1}. ${esc(l.n)}</span><span>${l.ok?'⭕ +'+l.p:'❌'}</span></div>`).join('');
+ if(r>=.5){beep(1);boom('🎉','#fff')}};
+$('#again').onclick=()=>startCeleb(lastCat);
+
+/* 우리끼리 퀴즈 */
+let W={title:'',items:[],fx:'mosaic',shuf:true};
+const DB='pq-ws';
+const idb=()=>new Promise((res,rej)=>{try{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+let st;const save=()=>{clearTimeout(st);st=setTimeout(async()=>{try{const d=await idb();d.transaction('k','readwrite').objectStore('k').put(W,'quiz')}catch(e){}},300)};
+const load=async()=>{try{const d=await idb();const r=d.transaction('k').objectStore('k').get('quiz');r.onsuccess=()=>{if(r.result){W={...W,...r.result};syncOpts()}}}catch(e){}};
+const syncOpts=()=>{$('#qtitle').value=W.title||'';$('#shuf').checked=W.shuf;document.querySelectorAll('#fx button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fx===W.fx));if(!$('#v-make').classList.contains('hide'))renderPcs()};
+const shrink=f=>new Promise(res=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.85))};im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u});
+const addFiles=async fs=>{const imgs=[...fs].filter(f=>f.type.startsWith('image/'));if(!imgs.length)return;say(`사진 ${imgs.length}장 받는 중~`,'n');
+ for(const f of imgs){const img=await shrink(f);if(img)W.items.push({id:Date.now()+Math.random(),img,name:f.name.replace(/\.[^.]+$/,'').slice(0,20),hint:''})}
+ save();renderPcs();say(`좋아요! 지금 ${W.items.length}명 등록됐어요`,'h','파일 이름이 들어간 칸은 진짜 이름으로 고쳐 주세요')};
+$('#file').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+const dr=$('#drop');['dragenter','dragover'].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.add('on')}));
+['dragleave','drop'].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.remove('on')}));dr.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+const renderPcs=()=>{$('#pcs').innerHTML=W.items.length?W.items.map((it,i)=>`<div class="pc" data-id="${it.id}"><span class="n">${i+1}</span><button class="x" data-del>삭제</button><img src="${it.img}" alt="${i+1}번 사진"><input class="ins" data-f="name" value="${esc(it.name)}" placeholder="이름 (정답)" maxlength="20"><input class="ins" data-f="hint" value="${esc(it.hint)}" placeholder="힌트 (선택)" maxlength="60" style="font-size:15px"></div>`).join(''):'<p class="note" style="grid-column:1/-1;text-align:center">아직 사진이 없어요. 위에서 사진을 골라 주세요!</p>'};
+$('#pcs').addEventListener('input',e=>{const f=e.target.dataset.f,c=e.target.closest('.pc');if(!f||!c)return;const it=W.items.find(x=>String(x.id)===c.dataset.id);if(it){it[f]=e.target.value;save()}});
+$('#pcs').addEventListener('click',e=>{if(!e.target.closest('[data-del]'))return;const id=e.target.closest('.pc').dataset.id;W.items=W.items.filter(x=>String(x.id)!==id);save();renderPcs()});
+$('#qtitle').oninput=e=>{W.title=e.target.value;save()};
+$('#shuf').onchange=e=>{W.shuf=e.target.checked;save()};
+$('#fx').onclick=e=>{const b=e.target.closest('[data-fx]');if(!b)return;W.fx=b.dataset.fx;save();syncOpts()};
+let clr=0;$('#clear').onclick=()=>{if(!W.items.length)return;if(!clr){clr=1;$('#clear').textContent='정말 지울까요? 한 번 더';say('진짜 다 지워요? 되돌릴 수 없어요!','s');setTimeout(()=>{clr=0;$('#clear').textContent='모두 지우기'},3000);return}
+ clr=0;W.items=[];save();renderPcs();$('#clear').textContent='모두 지우기';say('깨끗하게 비웠어요~','n')};
+
+/* 발표 모드 */
+let S=[],si=0,lv=0,shown=false;const LV=5,cv=$('#cv'),cx=cv.getContext('2d');const pics={};
+const getImg=it=>pics[it.id]||(pics[it.id]=new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.src=it.img}));
+const MOS=[.02,.04,.08,.16,1],ZM=[5,3.4,2.3,1.5,1];
+const draw=async()=>{const it=S[si];if(!it)return;const im=await getImg(it);if(S[si]!==it)return;
+ const W2=cv.width,H2=cv.height;cx.fillStyle='#2B2350';cx.fillRect(0,0,W2,H2);
+ const k=Math.min(W2/im.width,H2/im.height),dw=im.width*k,dh=im.height*k,dx=(W2-dw)/2,dy=(H2-dh)/2;
+ if(W.fx==='zoom'){const z=ZM[lv],sw=im.width/z,sh=im.height/z;const sx=Math.min(Math.max(it.fx*im.width-sw/2,0),im.width-sw),sy=Math.min(Math.max(it.fy*im.height-sh/2,0),im.height-sh);cx.imageSmoothingEnabled=true;cx.drawImage(im,sx,sy,sw,sh,dx,dy,dw,dh)}
+ else{const f=MOS[lv];if(f>=1){cx.imageSmoothingEnabled=true;cx.drawImage(im,dx,dy,dw,dh)}else{const t=document.createElement('canvas');t.width=Math.max(3,Math.round(dw*f));t.height=Math.max(3,Math.round(dh*f));t.getContext('2d').drawImage(im,0,0,t.width,t.height);cx.imageSmoothingEnabled=false;cx.drawImage(t,dx,dy,dw,dh)}}
+ $('#lv').textContent=`${si+1} / ${S.length}번 · 선명도 ${lv+1}/${LV}`};
+const fit=()=>{const w=cv.parentElement.clientWidth||900;cv.width=Math.round(w*1.5);cv.height=Math.round(Math.min(w*.68,innerHeight*.62)*1.5);draw()};
+const ro=new ResizeObserver(fit);
+const showQ=()=>{lv=0;shown=false;$('#ans').classList.add('hide');draw();say(['자~ 이 사람은 누구일까요?','다음 인물 갑니다~ 누굴까요?','과연 정체는?! 손 드세요~'][si%3],'n',`${si+1}번째 인물`)};
+$('#startShow').onclick=()=>{const ok=W.items.filter(x=>x.name.trim());if(!ok.length){say('사진과 이름을 먼저 넣어 주세요!','s');return}
+ if(ok.length<W.items.length)say('이름 없는 사진은 빼고 진행할게요','n');
+ S=(W.shuf?shuffle(ok):ok).map(x=>({...x,fx:.35+Math.random()*.3,fy:.25+Math.random()*.25}));si=0;go('show');ro.observe(cv.parentElement);fit();showQ();renderTeams();
+ if(W.title)setTimeout(()=>say(`'${W.title}' 시작합니다~!`,'h','첫 번째 인물, 누구일까요?'),50)};
+const clearer=()=>{if(lv<LV-1){lv++;draw();say(lv===LV-1?'이제 다 보여요! 모르면 안 돼요~':'조금 더 선명하게~ 보이시나요?','n')}};
+const reveal=()=>{if(!S[si])return;lv=LV-1;draw();shown=true;$('#ans').textContent=S[si].name;$('#ans').classList.remove('hide');beep(1);say(`정답은 바로~ '${S[si].name}'!`,'h','맞힌 팀에게 점수 주세요')};
+const hint=()=>{const h=S[si]&&S[si].hint.trim();say(h?'힌트 나갑니다: '+h:'이 인물은 힌트가 없어요~ 눈썰미로 승부!',h?'n':'s')};
+const move=d=>{if(!S.length)return;const n=si+d;if(n<0)return;if(n>=S.length){say('모든 문제 끝! 수고하셨습니다~ 👏','h','점수판에서 우승 팀을 확인하세요');boom('끝!','#FFE45C');return}si=n;showQ()};
+$('#clearer').onclick=clearer;$('#reveal').onclick=reveal;$('#hintb').onclick=hint;$('#nxt').onclick=()=>move(1);$('#prev').onclick=()=>move(-1);
+document.addEventListener('keydown',e=>{if($('#v-show').classList.contains('hide')||e.target.matches('input'))return;
+ if(e.key===' '){e.preventDefault();clearer()}else if(e.key==='Enter'){e.preventDefault();reveal()}else if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowLeft')move(-1);else if(e.key==='h'||e.key==='H')hint()});
+let T=[{n:'1팀',s:0},{n:'2팀',s:0}];
+const renderTeams=()=>{$('#teams').innerHTML=T.map((t,i)=>`<div class="team" data-i="${i}"><input value="${esc(t.n)}" aria-label="팀 이름" maxlength="12"><div class="s"><button data-d="-1" aria-label="1점 빼기">−</button><b>${t.s}</b><button data-d="1" class="pinkb" aria-label="1점 더하기">+</button></div></div>`).join('')};
+$('#teams').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const t=T[b.closest('.team').dataset.i];t.s+= +b.dataset.d;renderTeams();if(+b.dataset.d>0)say(`${t.n} 1점 추가요~!`,'h')});
+$('#teams').addEventListener('input',e=>{T[e.target.closest('.team').dataset.i].n=e.target.value});
+$('#addTeam').onclick=()=>{if(T.length<8){T.push({n:(T.length+1)+'팀',s:0});renderTeams()}};
+
+load();
+}
+</script>
+</body>
+</html>
