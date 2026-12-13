@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>인물퀴즈 쇼</title>
-<meta name="claude:search" content="귀여운 PD 캐릭터가 진행하는 예능 스타일 인물퀴즈 게임. 연예인, 만화 캐릭터, 역사 위인을 단서로 맞히는 객관식 퀴즈와, 직접 사진을 올려 모자이크나 확대 효과로 출제하는 워크샵용 인물퀴즈 만들기 모드가 있습니다. 노란 땡땡이 배경에 스티커 같은 카드와 예능 자막 글씨로 꾸며져 있습니다.">
+<meta name="claude:search" content="귀여운 PD 캐릭터가 진행하는 예능 스타일 인물퀴즈 게임. 연예인, 만화 캐릭터, 역사 위인을 단서로 맞히는 주관식 퀴즈와, 직접 사진을 올려 모자이크나 확대 효과로 출제하는 워크샵용 인물퀴즈 만들기 모드가 있습니다. 노란 땡땡이 배경에 스티커 같은 카드와 예능 자막 글씨로 꾸며져 있습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -88,13 +88,13 @@ h2{font-size:28px;margin:0 0 6px}.note{font-size:14px;color:#6a5f8f}
 </style>
 <main class="wrap">
 <section id="v-home" class="view modes" style="margin-top:6px">
-  <button class="mode m1" data-go="cat"><em>혼자서도, 다 같이도</em><b>유명인 인물퀴즈</b><span>연예인·스포츠 스타, 만화 캐릭터, 역사 위인! PD가 단서를 하나씩 공개해요. 적은 단서로 맞힐수록 점수가 높아요.</span></button>
+  <button class="mode m1" data-go="cat"><em>혼자서도, 다 같이도</em><b>유명인 인물퀴즈</b><span>연예인·스포츠 스타, 만화 캐릭터, 역사 위인! PD가 단서를 하나씩 공개해요. 정답은 직접 입력! 적은 단서로 맞힐수록 점수가 높아요.</span></button>
   <button class="mode m2" data-go="make"><em>워크샵용</em><b>우리끼리 인물퀴즈 만들기</b><span>팀원·친구 사진을 올리고 이름을 적으면 끝! 모자이크나 확대 화면에서 점점 선명해지는 발표용 퀴즈가 돼요.</span></button>
 </section>
 
 <section id="v-cat" class="view panel hide">
   <h2>어떤 인물을 맞혀 볼까요?</h2>
-  <p class="note">한 판에 10문제 · 단서 1개로 맞히면 4점, 단서를 더 볼수록 점수가 내려가요.</p>
+  <p class="note">한 판에 10문제 · 정답은 직접 입력! 단서는 어려운 것부터 나와요. 첫 단서에 맞히면 5점, 단서가 늘수록 1점씩 내려가요. 틀리면 단서가 자동으로 하나 더 열려요.</p>
   <div class="cats" id="cats"></div>
   <div class="row" style="margin-top:18px"><button data-go="home">← 처음으로</button></div>
 </section>
@@ -108,9 +108,12 @@ h2{font-size:28px;margin:0 0 6px}.note{font-size:14px;color:#6a5f8f}
 .clues li.cho{background:#E3F6FF}.clues li.cho span{font-family:Jua;font-size:28px;letter-spacing:6px}
 .clues li.lock{background:#eee;color:#999;animation:none;border-style:dashed}
 @keyframes pop{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.03)}}
-.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
-.choices button{font-size:22px;padding:14px}
-.choices button:disabled{opacity:.55}.choices .ok,.choices .no{opacity:1!important}.choices .ok{background:var(--mint)}.choices .no{background:var(--red);color:#fff}
+.ansrow{display:flex;gap:10px;flex-wrap:wrap}
+.ansin{flex:1 1 220px;font-family:Jua;font-size:24px;padding:10px 16px;border:4px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);min-height:56px}
+.ansin.bad{animation:shake .4s;border-color:var(--red)}
+@keyframes shake{25%{translate:-8px}50%{translate:8px}75%{translate:-4px}}
+.reveal{margin-top:14px;border:4px solid var(--ink);border-radius:20px;padding:14px 18px;font-family:Jua;font-size:26px;text-align:center;animation:pop .35s ease-out}
+.reveal.ok{background:var(--mint)}.reveal.no{background:var(--red);color:#fff}
 .big{font-size:22px;padding:12px 26px}.pinkb{background:var(--pink);color:#fff}.skyb{background:var(--sky)}.yb{background:var(--y)}
 .boom{position:fixed;left:50%;top:42%;translate:-50% -50%;font-size:clamp(56px,12vw,120px);pointer-events:none;z-index:9;animation:boom .9s ease-out forwards}
 @keyframes boom{0%{scale:.3;opacity:0}30%{scale:1.15;opacity:1}75%{scale:1;opacity:1}100%{scale:1;opacity:0}}
@@ -118,8 +121,13 @@ h2{font-size:28px;margin:0 0 6px}.note{font-size:14px;color:#6a5f8f}
 <section id="v-play" class="view panel hide">
   <div class="qhead"><span class="chip" id="qno">1 / 10</span><span class="chip" id="qcat"></span><span class="chip" id="qscore">0점</span></div>
   <ul class="clues" id="clues"></ul>
-  <div class="row" style="margin-bottom:16px"><button class="yb" id="more">단서 하나 더! (-1점)</button></div>
-  <div class="choices" id="choices"></div>
+  <form class="ansrow" id="aform" autocomplete="off">
+    <input class="ansin" id="ain" placeholder="정답을 입력하세요" maxlength="30" aria-label="정답 입력" enterkeyhint="done">
+    <button class="pinkb big" id="asub">정답!</button>
+  </form>
+  <p class="note" id="amsg" style="min-height:1.5em;margin:8px 4px 0"></p>
+  <div class="row" style="margin-top:10px"><button class="yb" id="more">단서 하나 더 (-1점)</button><button id="pass">모르겠어요 (패스)</button></div>
+  <div class="reveal hide" id="rv"></div>
   <div class="row" style="margin-top:18px;justify-content:space-between"><button data-go="home">그만하기</button><button class="big pinkb hide" id="next">다음 문제 →</button></div>
 </section>
 
@@ -201,39 +209,46 @@ const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 const cho=s=>[...s].map(ch=>{const c=ch.charCodeAt(0)-0xAC00;return c>=0&&c<11172?CHO[Math.floor(c/588)]:ch}).join('');
 
 const CATS={
- star:{t:'연예인·스포츠 스타',d:'방송인, 가수, 배우, 운동선수',q:[
-  ['유재석',["'국민 MC'라고 불리는 방송인이에요","'무한도전'과 '런닝맨'을 이끌었어요","별명은 메뚜기, 트레이드마크는 안경!"]],
-  ['아이유',["가수 겸 배우로 활동해요","'좋은 날'의 3단 고음으로 크게 유명해졌어요","드라마 '나의 아저씨'에서 이지안 역을 맡았어요"]],
-  ['손흥민',["축구 선수예요","2021-22시즌 아시아 선수 최초로 프리미어리그 득점왕에 올랐어요","토트넘에서 오래 뛰었고 별명은 '쏘니'예요"]],
-  ['김연아',["피겨스케이팅 선수 출신이에요","2010 밴쿠버 올림픽 금메달리스트예요","별명은 '피겨 여왕'!"]],
-  ['봉준호',["영화감독이에요","'괴물', '설국열차'를 만들었어요","'기생충'으로 아카데미 작품상을 받았어요"]],
-  ['페이커',["e스포츠 프로게이머예요","T1 소속으로 '리그 오브 레전드' 월드 챔피언십을 여러 번 우승했어요","본명은 이상혁, 별명은 '불사대마왕'"]],
-  ['마동석',["배우예요","'범죄도시' 시리즈에서 괴력의 형사 마석도를 연기했어요","별명은 '마블리'"]],
-  ['박지성',["축구 선수 출신이에요","맨체스터 유나이티드에서 뛰었어요","지치지 않는 체력 덕에 '두 개의 심장'이라 불렸어요"]],
-  ['강호동',["방송인이에요","씨름 천하장사 출신이에요","'1박 2일', '아는 형님'에서 활약했어요"]],
-  ['김연경',["배구 선수 출신이에요","2020 도쿄 올림픽에서 대표팀 주장으로 4강을 이끌었어요","별명은 '식빵 언니'"]]]},
+ star:{t:'연예인·스포츠 스타',d:'방송인, 가수, 배우, 운동선수, 셰프',q:[
+  ['유재석',[],["1972년 서울에서 태어났어요","개그맨으로 데뷔한 뒤 오랜 무명 시절을 겪었어요","'유산슬'이라는 이름으로 트로트 앨범을 냈어요","'무한도전'과 '런닝맨'의 메인 MC였어요"]],
+  ['아이유',['이지은'],["1993년생으로, 2008년 중학생 때 데뷔했어요","작사·작곡도 하는 싱어송라이터예요","영화 '브로커', 드라마 '호텔 델루나'에 출연했어요","'좋은 날'의 3단 고음으로 크게 유명해졌어요"]],
+  ['손흥민',[],["강원도 춘천에서 태어났어요","10대 때 독일 함부르크로 축구 유학을 떠났어요","2018 자카르타-팔렘방 아시안게임 금메달리스트예요","프리미어리그 득점왕 출신, 별명은 '쏘니'"]],
+  ['김연아',[],["1990년 경기도 부천에서 태어났어요","2009년 세계선수권대회에서 처음 우승했어요","2018 평창 동계올림픽 개회식에서 성화 최종 점화자였어요","밴쿠버 올림픽 금메달, '피겨 여왕'"]],
+  ['봉준호',[],["연세대학교 사회학과를 졸업했어요","장편 데뷔작은 '플란다스의 개'예요","'살인의 추억', '마더'를 연출했어요","'기생충'으로 아카데미 작품상을 받은 감독"]],
+  ['페이커',['이상혁'],["1996년 서울에서 태어났어요","2013년 데뷔 후 한 팀에서만 뛰고 있어요","2022 항저우 아시안게임(2023년 개최) 금메달리스트예요","T1의 미드라이너, '불사대마왕'"]],
+  ['마동석',[],["미국에서 이종격투기 선수들의 트레이너로 일했어요","마블 영화 '이터널스'에 길가메시 역으로 출연했어요","'부산행'에서 좀비와 맨손으로 싸웠어요","'범죄도시'의 마석도, 별명은 '마블리'"]],
+  ['박지성',[],["명지대학교 출신 축구 선수예요","네덜란드 PSV 에인트호번에서 뛰었어요","2002 월드컵 포르투갈전에서 결승골을 넣었어요","맨유에서 뛴 '두 개의 심장'"]],
+  ['강호동',[],["경상남도 진주에서 태어났어요","씨름 선수 시절 이만기를 꺾으며 스타가 됐어요","'스타킹', '1박 2일'을 진행했어요","'아는 형님'의 맏형 MC"]],
+  ['김연경',[],["2012 런던 올림픽에서 4위 팀 선수로 대회 MVP에 뽑혔어요","튀르키예 명문 팀 페네르바흐체에서 활약했어요","2020 도쿄 올림픽 대표팀 주장으로 4강을 이끌었어요","배구 여제, 별명은 '식빵 언니'"]],
+  ['백종원',[],["충청남도 예산 출신이에요","외식 기업 더본코리아의 대표예요","'골목식당'에서 장사가 안 되는 식당을 도왔어요","'흑백요리사' 심사위원, 슈가보이"]],
+  ['박찬호',[],["충청남도 공주에서 태어났어요","1994년 한국인 최초로 메이저리그 무대에 섰어요","LA 다저스의 선발 투수로 이름을 날렸어요","별명은 '코리안 특급'"]]]},
  toon:{t:'만화·애니 캐릭터',d:'추억의 만화부터 요즘 애니까지',q:[
-  ['짱구',["5살 유치원생이에요","'떡잎마을 방범대' 대원이에요","액션가면을 좋아하고 엉덩이춤이 특기!"]],
-  ['도라에몽',["22세기에서 온 고양이형 로봇이에요","쥐를 무서워하고 도라야키를 좋아해요","배 주머니에서 '어디로든 문' 같은 도구를 꺼내요"]],
-  ['피카츄',["노란 몸에 빨간 볼을 가졌어요","전기 타입이에요","포켓몬스터의 대표 마스코트예요"]],
-  ['스폰지밥',["바닷속 비키니시티에 살아요","파인애플 집에 살고 집게리아에서 일해요","네모난 노란 해면이에요"]],
-  ['루피',["밀짚모자를 쓰고 다녀요","고무고무 열매를 먹어 몸이 고무처럼 늘어나요","해적왕이 되는 게 꿈이에요"]],
-  ['손오공',["원래 꼬리가 있던 사이어인이에요","근두운을 타고 다녀요","필살기는 '에네르기파'!"]],
-  ['엘사',["아렌델 왕국의 여왕이에요","얼음과 눈을 다루는 마법을 써요","동생 이름은 안나예요"]],
-  ['둘리',["빙하를 타고 온 아기 공룡이에요","쌍문동 고길동 아저씨네 집에 살아요","'호이호이' 주문을 외워요"]],
-  ['코난',["원래는 고등학생 탐정이었어요","수상한 약 때문에 몸이 작아졌어요","본명은 쿠도 신이치, 나비넥타이 변성기를 써요"]],
-  ['뽀로로',["안경을 쓴 꼬마 펭귄이에요","비행 모자를 쓰고 다녀요","아이들 사이에서 '뽀통령'이라 불려요"]]]},
+  ['짱구',['신짱구','노하라신노스케','신노스케'],["아빠 이름은 신형만, 엄마는 봉미선이에요","여동생 짱아와 강아지 흰둥이가 있어요","'떡잎마을 방범대' 대원이에요","액션가면을 좋아하는 5살, 엉덩이춤이 특기"]],
+  ['도라에몽',[],["2112년 9월 3일에 만들어졌어요","원래 노란색이었는데 쥐에게 귀를 갉아 먹히고 파래졌어요","노진구의 집에 얹혀 살아요","배 주머니에서 '어디로든 문'을 꺼내는 고양이형 로봇"]],
+  ['피카츄',[],["전국 도감 25번이에요","천둥의 돌을 쓰면 진화해요","애니메이션에서 몬스터볼에 들어가기 싫어해요","포켓몬스터의 노란 전기 타입 마스코트"]],
+  ['스폰지밥',['스펀지밥'],["애완 달팽이 게리를 키워요","가장 친한 친구는 불가사리 뚱이예요","집게리아에서 햄버거를 만들어요","비키니시티 파인애플 집에 사는 노란 해면"]],
+  ['루피',['몽키d루피','몽키디루피'],["할아버지는 해군 영웅 가프예요","왼쪽 눈 밑에 흉터가 있어요","고무고무 열매 능력자예요","밀짚모자 해적단 선장, 꿈은 해적왕"]],
+  ['손오공',['카카로트'],["사이어인 이름은 카카로트예요","손오반 할아버지에게 길러졌어요","근두운을 타고 여의봉을 써요","'드래곤볼' 주인공, 필살기는 에네르기파"]],
+  ['엘사',[],["부모님이 바다에서 실종됐어요","대관식 날 왕국을 한여름에 겨울로 만들어 버렸어요","동생 안나, 눈사람 올라프와 함께 나와요","'겨울왕국'의 얼음 마법 여왕"]],
+  ['둘리',['아기공룡둘리'],["빙하기에 엄마와 헤어져 얼음에 갇혔어요","타조 또치, 외계인 도우너와 친구예요","쌍문동 고길동 아저씨네 집에 얹혀 살아요","초록색 아기 공룡, 주문은 '호이호이'"]],
+  ['코난',['에도가와코난','명탐정코난'],["이름은 추리 작가 두 명의 이름을 합쳐 지었어요","유미란네 탐정 사무소에 얹혀 살아요","검은 조직의 약 때문에 몸이 작아졌어요","나비넥타이 변성기, 본명은 쿠도 신이치"]],
+  ['뽀로로',[],["친구 크롱은 아기 공룡이에요","에디, 루피, 포비와 같은 마을에 살아요","비행 모자와 고글을 쓰고 다녀요","꼬마 펭귄, 별명은 '뽀통령'"]],
+  ['나루토',['우즈마키나루토'],["아버지는 4대 호카게예요","몸 안에 구미호가 봉인돼 있어요","이치라쿠 라멘을 제일 좋아해요","호카게가 꿈인 나뭇잎 마을 닌자"]],
+  ['탄지로',['카마도탄지로'],["산에서 숯을 팔던 소년이에요","여동생이 혈귀가 되어 버렸어요","물의 호흡과 히노카미 카구라를 써요","'귀멸의 칼날' 주인공"]]]},
  hist:{t:'역사·세계 위인',d:'교과서와 지폐 속 그 사람',q:[
-  ['세종대왕',["조선의 네 번째 왕이에요","측우기와 해시계 발명을 지원했어요","훈민정음을 만들었어요 (만 원권 주인공)"]],
-  ['이순신',["조선의 장군이에요","거북선으로 유명해요","명량 해전에서 승리했어요 (백 원 동전 주인공)"]],
-  ['신사임당',["조선의 예술가예요","율곡 이이의 어머니예요","오만 원권 지폐의 주인공이에요"]],
-  ['유관순',["독립운동가예요","이화학당 학생이었어요","3·1 운동 때 아우내 장터 만세 운동을 이끌었어요"]],
-  ['아인슈타인',["독일 출신 물리학자예요","1921년 노벨 물리학상을 받았어요","상대성 이론, E=mc²"]],
-  ['레오나르도 다빈치',["이탈리아 르네상스 시대 사람이에요","화가이자 발명가, 과학자였어요","'모나리자'를 그렸어요"]],
-  ['모차르트',["오스트리아 잘츠부르크에서 태어났어요","어릴 때부터 '음악 신동'으로 유명했어요","오페라 '마술피리'를 작곡했어요"]],
-  ['마리 퀴리',["폴란드 출신 과학자예요","노벨상을 두 번(물리학, 화학) 받았어요","라듐과 폴로늄을 발견했어요"]],
-  ['스티브 잡스',["미국의 기업가예요","애플을 공동 창업했어요","2007년 아이폰을 직접 발표했어요"]],
-  ['에디슨',["미국의 발명가예요","축음기를 발명했어요","백열전구를 실용화했어요"]]]}
+  ['세종대왕',['세종'],["태종의 셋째 아들이에요","집현전을 키워 학자들을 모았어요","신분이 낮던 장영실을 등용했어요","훈민정음을 만든 만 원권 주인공"]],
+  ['이순신',[],["'난중일기'를 남겼어요","한산도 대첩에서 학익진을 펼쳤어요","노량 해전에서 전사했어요","거북선과 명량 해전, 백 원 동전 속 장군"]],
+  ['신사임당',[],["강릉 오죽헌에서 태어났어요","풀과 벌레를 그린 '초충도'로 유명해요","아들은 율곡 이이예요","오만 원권 지폐의 주인공"]],
+  ['유관순',[],["충청남도 천안 출신이에요","이화학당 학생이었어요","서대문형무소에서 순국했어요","3·1 운동 때 아우내 장터 만세 운동을 이끌었어요"]],
+  ['아인슈타인',['알베르트아인슈타인'],["스위스 특허청 직원으로 일했어요","노벨상은 광전효과 연구로 받았어요","혀를 내민 사진이 유명해요","상대성 이론, E=mc²"]],
+  ['레오나르도 다빈치',['다빈치','레오나르도'],["왼손잡이였고 거울에 비춰야 읽히는 글씨로 메모했어요","헬리콥터를 닮은 비행 기계를 스케치했어요","'최후의 만찬'을 그렸어요","'모나리자'를 그린 르네상스 천재"]],
+  ['모차르트',[],["아버지 레오폴트도 음악가였어요","35살에 세상을 떠났어요","'작은 별 변주곡'을 작곡했어요","잘츠부르크 출신 음악 신동, '마술피리'"]],
+  ['마리 퀴리',['퀴리부인','퀴리','마리퀴리'],["본명은 마리아 스크워도프스카예요","남편 피에르와 함께 연구했어요","노벨상을 물리학·화학 두 분야에서 받았어요","라듐과 폴로늄을 발견했어요"]],
+  ['스티브 잡스',['잡스'],["입양되어 자랐어요","자기가 세운 회사에서 쫓겨났다가 다시 돌아왔어요","애니메이션 회사 픽사를 키웠어요","애플 창업자, 아이폰 발표"]],
+  ['에디슨',['토머스에디슨','토마스에디슨'],["초등학교를 몇 달 만에 그만두고 어머니에게 배웠어요","'천재는 1%의 영감과 99%의 노력' 이라는 말로 유명해요","축음기를 발명했어요","백열전구를 실용화한 미국의 발명왕"]],
+  ['장영실',[],["원래 동래현의 관노 출신이었어요","임금의 가마가 부서진 일로 벌을 받고 기록에서 사라졌어요","물시계 자격루를 만들었어요","세종 시대 과학자, 측우기"]],
+  ['안중근',[],["천주교 세례명은 토마스예요","동지들과 손가락을 자르는 '단지동맹'을 맺었어요","옥중에서 '동양평화론'을 썼어요","하얼빈역에서 이토 히로부미를 저격했어요"]],
+  ['나폴레옹',['나폴레옹보나파르트'],["지중해 코르시카섬에서 태어났어요","엘바섬과 세인트헬레나섬에 유배됐어요","'내 사전에 불가능은 없다'는 말로 알려졌어요","스스로 황제에 오른 프랑스 군인"]]]}
 };
 
 const pd=$('#pd'),bub=$('#bubble');
@@ -247,37 +262,44 @@ const go=v=>{document.querySelectorAll('.view').forEach(e=>e.classList.toggle('h
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
 $('#logo').onclick=()=>go('home');
 
-/* 유명인 퀴즈 */
+/* 유명인 퀴즈 (주관식) */
 $('#cats').innerHTML=Object.entries(CATS).map(([k,c])=>`<button data-cat="${k}">${c.t}<span>${c.d}</span></button>`).join('')+`<button data-cat="all" class="yb">전부 섞어서!<span>세 주제에서 골고루</span></button>`;
-let Q=[],qi=0,score=0,cn=1,done=false,lastCat='all',log=[];
+const NC=5;
+const norm=s=>String(s).toLowerCase().replace(/[\s.·\-_'"!?~,()]/g,'');
+let Q=[],qi=0,score=0,cn=1,done=false,lastCat='all',log=[],tries=0;
 $('#cats').onclick=e=>{const b=e.target.closest('[data-cat]');if(b)startCeleb(b.dataset.cat)};
 const startCeleb=k=>{lastCat=k;const keys=k==='all'?Object.keys(CATS):[k];
- const pool=keys.flatMap(c=>CATS[c].q.map(([n,cl])=>({n,cl,c})));
- Q=shuffle(pool).slice(0,10).map(q=>{const others=shuffle(pool.filter(p=>p.c===q.c&&p.n!==q.n)).slice(0,3).map(p=>p.n);return{...q,ch:shuffle([q.n,...others])}});
- qi=0;score=0;log=[];go('play');renderQ()};
-const OPEN=['자, 문제 나갑니다~ 이 사람은 누구일까요?','다음 인물! 단서 들어갑니다~','이번 문제는 쉬울걸요~?','과연 이 인물은?! 두구두구'];
-const renderQ=()=>{const q=Q[qi];cn=1;done=false;
+ const pool=keys.flatMap(c=>CATS[c].q.map(([n,al,cl])=>({n,al,cl,c})));
+ Q=shuffle(pool).slice(0,10);qi=0;score=0;log=[];go('play');renderQ()};
+const OPEN=['자, 문제 나갑니다~ 이 사람은 누구일까요?','다음 인물! 첫 단서는 어렵게 갑니다~','이번 건 좀 어려울걸요~?','과연 이 인물은?! 두구두구'];
+const pts=()=>NC+1-cn;
+const renderQ=()=>{const q=Q[qi];cn=1;done=false;tries=0;
  $('#qno').textContent=`${qi+1} / ${Q.length}`;$('#qcat').textContent=CATS[q.c].t;$('#qscore').textContent=score+'점';
- $('#next').classList.add('hide');drawClues();
- $('#choices').innerHTML=q.ch.map(n=>`<button data-n="${esc(n)}">${esc(n)}</button>`).join('');
- say(OPEN[qi%OPEN.length],'n',`지금 맞히면 ${5-cn}점!`)};
+ $('#next').classList.add('hide');$('#rv').classList.add('hide');$('#amsg').textContent='';
+ $('#ain').value='';$('#ain').disabled=false;$('#asub').disabled=false;$('#pass').disabled=false;drawClues();
+ say(OPEN[qi%OPEN.length],'n',`지금 맞히면 ${pts()}점!`);setTimeout(()=>$('#ain').focus(),30)};
 const drawClues=()=>{const q=Q[qi];const all=[...q.cl.map(t=>['단서',t]),['초성',cho(q.n)]];
  $('#clues').innerHTML=all.map(([k,t],i)=>i<cn?`<li class="${k==='초성'?'cho':''}"><b>${k==='초성'?'초성':'단서 '+(i+1)}</b><span>${esc(t)}</span></li>`:`<li class="lock"><b style="background:#bbb">?</b><span>아직 비밀이에요</span></li>`).join('');
- $('#more').disabled=cn>=4||done;$('#more').textContent=cn>=3?'초성 보기! (-1점)':'단서 하나 더! (-1점)'};
-$('#more').onclick=()=>{if(cn<4&&!done){cn++;drawClues();say(cn===4?'마지막 찬스! 초성 공개합니다~':'단서 추가요~ 이제 감이 오시나요?','n',`지금 맞히면 ${5-cn}점`)}};
-$('#choices').onclick=e=>{const b=e.target.closest('[data-n]');if(!b||done)return;done=true;const q=Q[qi],ok=b.dataset.n===q.n;
- document.querySelectorAll('#choices button').forEach(x=>{x.disabled=true;if(x.dataset.n===q.n)x.classList.add('ok')});
- if(ok){const p=5-cn;score+=p;beep(1);boom('정답!!','#3DDC97');say(['딩동댕~ 정답입니다!','오~ 대단한데요?','역시! 박수 짝짝짝~'][Math.floor(Math.random()*3)],'h',`+${p}점 획득!`)}
- else{b.classList.add('no');beep(0);boom('땡!','#FF6B6B');say(`아쉽~ 정답은 '${q.n}'였어요!`,'s','다음 문제에서 만회해 봐요')}
- log.push({n:q.n,ok,p:ok?5-cn:0});cn=4;drawClues();$('#more').disabled=true;$('#qscore').textContent=score+'점';
+ $('#more').disabled=cn>=NC||done;$('#more').textContent=cn===NC-1?'초성 보기 (-1점)':'단서 하나 더 (-1점)'};
+const finish=(ok)=>{const q=Q[qi];done=true;const p=ok?pts():0;score+=p;log.push({n:q.n,ok,p});
+ cn=NC;drawClues();$('#ain').disabled=true;$('#asub').disabled=true;$('#pass').disabled=true;$('#qscore').textContent=score+'점';
+ const rv=$('#rv');rv.className='reveal '+(ok?'ok':'no');rv.textContent=ok?`⭕ 정답! ${q.n}  +${p}점`:`정답은 '${q.n}'`;
  $('#next').textContent=qi+1<Q.length?'다음 문제 →':'결과 보기 🎉';$('#next').classList.remove('hide');$('#next').focus()};
+$('#more').onclick=()=>{if(cn<NC&&!done){cn++;drawClues();say(cn===NC?'마지막 찬스! 초성 공개합니다~':'단서 추가요~ 이제 감이 오시나요?','n',`지금 맞히면 ${pts()}점`);$('#ain').focus()}};
+$('#aform').onsubmit=e=>{e.preventDefault();if(done)return;const q=Q[qi],v=$('#ain').value.trim();if(!v){$('#ain').focus();return}
+ const ok=[q.n,...q.al].some(a=>norm(a)===norm(v));
+ if(ok){beep(1);boom('정답!!','#3DDC97');say(['딩동댕~ 정답입니다!','오~ 이걸 맞히다니!','역시! 박수 짝짝짝~'][Math.floor(Math.random()*3)],'h',`+${pts()}점 획득!`);finish(true);return}
+ tries++;beep(0);const inp=$('#ain');inp.classList.remove('bad');void inp.offsetWidth;inp.classList.add('bad');inp.select();
+ if(cn<NC){cn++;drawClues();$('#amsg').textContent=`'${v}'는 아니에요! 단서가 하나 더 열렸어요.`;say('땡! 단서 하나 더 드릴게요~','s',`이번에 맞히면 ${pts()}점`)}
+ else{boom('땡!','#FF6B6B');say(`아쉽~ 정답은 '${q.n}'였어요!`,'s','다음 문제에서 만회해 봐요');finish(false)}};
+$('#pass').onclick=()=>{if(done)return;beep(0);say(`정답은 '${Q[qi].n}'였어요~`,'s','다음엔 맞혀 봐요!');finish(false)};
 $('#next').onclick=()=>{qi++;if(qi<Q.length)renderQ();else showResult()};
-const showResult=()=>{const max=Q.length*4,r=score/max;go('result');
+const showResult=()=>{const max=Q.length*NC,r=score/max;go('result');
  $('#rscore').textContent=`${score}점 / ${max}점`;
- const [rank,line,m]=r>=.8?['🏆 인물퀴즈 달인','이건 거의 방송 출연 각인데요?!','h']:r>=.5?['⭐ 눈썰미 좋은 편','오~ 꽤 하시는데요? 한 판 더?','h']:['🌱 인물퀴즈 새싹','괜찮아요, 다음 판은 잘할 거예요!','s'];
+ const [rank,line,m]=r>=.7?['🏆 인물퀴즈 달인','이 난이도에서 이 점수라니, 방송 출연 각!','h']:r>=.4?['⭐ 눈썰미 좋은 편','오~ 꽤 하시는데요? 한 판 더?','h']:['🌱 인물퀴즈 새싹','어려웠죠? 다음 판은 잘할 거예요!','s'];
  $('#rrank').textContent=rank;say(line,m);
  $('#rlist').innerHTML=log.map((l,i)=>`<div class="chip" style="border-radius:14px;display:flex;justify-content:space-between"><span>${i+1}. ${esc(l.n)}</span><span>${l.ok?'⭕ +'+l.p:'❌'}</span></div>`).join('');
- if(r>=.5){beep(1);boom('🎉','#fff')}};
+ if(r>=.4){beep(1);boom('🎉','#fff')}};
 $('#again').onclick=()=>startCeleb(lastCat);
 
 /* 우리끼리 퀴즈 */
